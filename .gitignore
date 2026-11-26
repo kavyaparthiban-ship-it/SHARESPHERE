@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+logs/
+uploads/*
+!uploads/.gitkeep
+.DS_Store

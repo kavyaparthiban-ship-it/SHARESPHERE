@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ShareSphere: Run Everything",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\run_sharesphere.ps1"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "ShareSphere: Start MySQL",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (-not (Get-NetTCPConnection -LocalPort 3306 -State Listen -ErrorAction SilentlyContinue)) { Start-Process 'C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe' -ArgumentList '--datadir=C:/Users/KiTE/mysql-data','--port=3306','--console' -WindowStyle Hidden }"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "ShareSphere: Setup / Seed Database",
+      "type": "shell",
+      "command": "python -m backend.setup_db",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ShareSphere: Start Backend",
+      "type": "shell",
+      "command": "python -m flask --app backend.app run --port 5000 --debug",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ShareSphere: Start Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}\\frontend" },
+      "problemMatcher": []
+    }
+  ]
+}
